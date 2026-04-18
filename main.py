@@ -5,6 +5,7 @@ from mlxtend.preprocessing import TransactionEncoder
 from mlxtend.frequent_patterns import apriori
 from mlxtend.frequent_patterns import association_rules
 import matplotlib.pyplot as plt
+#import collections
 
 df = pd.read_csv("data/dataset.csv")
 
@@ -66,7 +67,7 @@ rules = clean_rules(rules)
 print(rules[['antecedents', 'consequents', 'support', 'confidence', 'lift']].head())
 
 
-#Graphs
+#Graph Outputs
 # Sort rules by confidence
 top_rules = rules.sort_values(by="confidence", ascending=False).head(5)
 
@@ -79,3 +80,69 @@ plt.title("Top 5 Association Rules by Confidence")
 
 plt.tight_layout()
 plt.show()
+
+#Support VS Confidence scatter plot
+# plt.figure()
+# plt.scatter(rules['support'], rules['confidence'])
+
+# plt.xlabel("Support")
+# plt.ylabel("Confidence")
+# plt.title("Support vs Confidence of Rules")
+
+# plt.tight_layout()
+# plt.show()
+
+#Confidence VS Lift Scatter Plot
+# plt.figure()
+# plt.scatter(rules['confidence'], rules['lift'])
+
+# plt.xlabel("Confidence")
+# plt.ylabel("Lift")
+# plt.title("Confidence vs Lift")
+
+# plt.tight_layout()
+# plt.show()
+
+#top rules using lift
+# top_lift = rules.sort_values(by="lift", ascending=False).head(5)
+
+# plt.figure()
+# plt.barh(top_lift['antecedents'] + " → " + top_lift['consequents'],
+#          top_lift['lift'])
+
+# plt.xlabel("Lift")
+# plt.ylabel("Rules")
+# plt.title("Top 5 Rules by Lift")
+
+# plt.tight_layout()
+# plt.show()
+
+# Feature frequency bar chart
+# import collections
+
+# all_items = [item for sublist in transactions for item in sublist]
+# counter = collections.Counter(all_items)
+
+# items = list(counter.keys())
+# counts = list(counter.values())
+
+# plt.figure()
+# plt.barh(items, counts)
+
+# plt.xlabel("Frequency")
+# plt.ylabel("Features")
+# plt.title("Feature Distribution")
+
+# plt.tight_layout()
+# plt.show()
+
+#Histogram of Confidence
+# plt.figure()
+# plt.hist(rules['confidence'], bins=10)
+
+# plt.xlabel("Confidence")
+# plt.ylabel("Number of Rules")
+# plt.title("Distribution of Confidence Values")
+
+# plt.tight_layout()
+# plt.show()
